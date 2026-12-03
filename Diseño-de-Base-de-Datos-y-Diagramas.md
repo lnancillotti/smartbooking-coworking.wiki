@@ -52,7 +52,8 @@ Registra cada solicitud de uso de una sala por parte de un usuario en una fecha 
 4. **Regla Anti-Solapamiento Temporal:**
    * Para una misma `sala_id` y `fecha`, considerando las reservas vigentes (`estado = 'CONFIRMADA'`), no se permite registrar un nuevo intervalo `[nueva_inicio, nueva_fin]` que se superponga con un intervalo existente `[existente_inicio, existente_fin]`.
    * Condición matemática de conflicto evaluada en el backend:
-     $$\text{nueva\_inicio} < \text{existente\_fin} \quad \text{AND} \quad \text{nueva\_fin} > \text{existente\_inicio}$$
+    * Condición lógica de conflicto evaluada en el backend:
+  `hora_inicio_nueva < hora_fin_existente` **AND** `hora_fin_nueva > hora_inicio_existente`
    * Si dos reservas solo se tocan en el límite exacto (por ejemplo, una termina a las `11:00` y la siguiente empieza a las `11:00`), **no hay solapamiento** y ambas son válidas.
 5. **Integridad Referencial:**
    * Las claves foráneas `usuario_id` y `sala_id` operan con `ON DELETE RESTRICT` y `ON UPDATE CASCADE` para evitar eliminar usuarios o salas que posean historial de reservas asociado.
